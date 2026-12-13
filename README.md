@@ -10,9 +10,7 @@ A personal networking lab built in Cisco Packet Tracer to design, configure and 
 - Single-area OSPF (area 0) across a triangular WAN topology
 - Extended ACL restricting the London guest VLAN from routed access to internal 10.0.0.0/8 networks, with exceptions for DHCP and gateway ICMP echo
 
-![Labelled three-campus network topology](Screenshots/27_Labelled_Network_Topology.png)
-
-[Unlabelled topology](Screenshots/26_Final_Network_Topology.png)
+![Three-campus network topology](Screenshots/07_Final_Network_Topology.png)
 
 ## IP addressing
 
@@ -65,7 +63,7 @@ The direct London–Manchester WAN link was administratively disabled on London 
 | Ping after failover | 4/4 replies, 0% loss in the recorded test |
 | After recovery | Original 3-hop path restored; 4/4 replies |
 
-Evidence: [Baseline traceroute](Screenshots/20_Traceroute_Before_Failure.png) · [WAN link down](Screenshots/21_WAN_Link_Down.png) · [Failover traceroute](Screenshots/22_Traceroute_After_Failover.png) · [OSPF routing table](Screenshots/23_OSPF_Routing_After_Failover.png) · [Intranet display](Screenshots/24_Intranet_During_Outage.png) · [Recovery traceroute](Screenshots/25_Traceroute_After_Recovery.png)
+Evidence: [Baseline traceroute](Screenshots/01_Traceroute_Before_Failure.png) · [WAN link down](Screenshots/02_WAN_Link_Down.png) · [Failover traceroute](Screenshots/03_Traceroute_After_Failover.png) · [OSPF routing table](Screenshots/04_OSPF_Routing_After_Failover.png) · [Intranet display](Screenshots/05_Intranet_During_Outage.png) · [Recovery traceroute](Screenshots/06_Traceroute_After_Recovery.png)
 
 ## Troubleshooting
 
