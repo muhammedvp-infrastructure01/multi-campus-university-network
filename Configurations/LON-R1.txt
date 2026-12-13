@@ -1,0 +1,155 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 LON-R1>enable\
+LON-R1#show running-config\
+Building configuration...\
+\
+Current configuration : 2467 bytes\
+!\
+version 15.1\
+no service timestamps log datetime msec\
+no service timestamps debug datetime msec\
+no service password-encryption\
+!\
+hostname LON-R1\
+!\
+!\
+!\
+!\
+ip dhcp excluded-address 10.10.10.1 10.10.10.10\
+ip dhcp excluded-address 10.10.20.1 10.10.20.10\
+ip dhcp excluded-address 10.10.30.1 10.10.30.10\
+ip dhcp excluded-address 10.10.40.1 10.10.40.10\
+!\
+ip dhcp pool LONDON-IT\
+ network 10.10.10.0 255.255.255.0\
+ default-router 10.10.10.1\
+ dns-server 10.10.50.10\
+ip dhcp pool LONDON-STAFF\
+ network 10.10.20.0 255.255.255.0\
+ default-router 10.10.20.1\
+ dns-server 10.10.50.10\
+ip dhcp pool LONDON-STUDENTS\
+ network 10.10.30.0 255.255.255.0\
+ default-router 10.10.30.1\
+ dns-server 10.10.50.10\
+ip dhcp pool LONDON-GUEST\
+ network 10.10.40.0 255.255.255.0\
+ default-router 10.10.40.1\
+!\
+!\
+!\
+ip cef\
+no ipv6 cef\
+!\
+!\
+!\
+!\
+license udi pid CISCO2911/K9 sn FTX15241B02-\
+!\
+!\
+!\
+!\
+!\
+!\
+!\
+!\
+!\
+!\
+!\
+spanning-tree mode pvst\
+!\
+!\
+!\
+!\
+!\
+!\
+interface GigabitEthernet0/0\
+ no ip address\
+ duplex auto\
+ speed auto\
+!\
+interface GigabitEthernet0/0.10\
+ encapsulation dot1Q 10\
+ ip address 10.10.10.1 255.255.255.0\
+!\
+interface GigabitEthernet0/0.20\
+ encapsulation dot1Q 20\
+ ip address 10.10.20.1 255.255.255.0\
+!\
+interface GigabitEthernet0/0.30\
+ encapsulation dot1Q 30\
+ ip address 10.10.30.1 255.255.255.0\
+!\
+interface GigabitEthernet0/0.40\
+ encapsulation dot1Q 40\
+ ip address 10.10.40.1 255.255.255.0\
+ ip access-group GUEST-RESTRICT in\
+!\
+interface GigabitEthernet0/0.50\
+ encapsulation dot1Q 50\
+ ip address 10.10.50.1 255.255.255.0\
+!\
+interface GigabitEthernet0/0.99\
+ encapsulation dot1Q 99\
+ ip address 10.10.99.1 255.255.255.0\
+!\
+interface GigabitEthernet0/1\
+ description WAN-TO-MANCHESTER\
+ ip address 10.255.0.1 255.255.255.252\
+ duplex auto\
+ speed auto\
+!\
+interface GigabitEthernet0/2\
+ description WAN-TO-BIRMINGHAM\
+ ip address 10.255.0.5 255.255.255.252\
+ duplex auto\
+ speed auto\
+!\
+interface Vlan1\
+ no ip address\
+ shutdown\
+!\
+router ospf 1\
+ router-id 1.1.1.1\
+ log-adjacency-changes\
+ passive-interface default\
+ no passive-interface GigabitEthernet0/1\
+ no passive-interface GigabitEthernet0/2\
+ network 10.10.0.0 0.0.255.255 area 0\
+ network 10.255.0.0 0.0.0.3 area 0\
+ network 10.255.0.4 0.0.0.3 area 0\
+!\
+ip classless\
+!\
+ip flow-export version 9\
+!\
+!\
+ip access-list extended GUEST-RESTRICT\
+ permit udp any eq bootpc any eq bootps\
+ permit icmp 10.10.40.0 0.0.0.255 host 10.10.40.1 echo\
+ deny ip any 10.0.0.0 0.255.255.255\
+ permit ip 10.10.40.0 0.0.0.255 any\
+!\
+!\
+!\
+!\
+!\
+line con 0\
+!\
+line aux 0\
+!\
+line vty 0 4\
+ login\
+!\
+!\
+!\
+end\
+}
